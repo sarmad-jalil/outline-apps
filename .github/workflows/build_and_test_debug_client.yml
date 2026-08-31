@@ -46,7 +46,7 @@ jobs:
           cache-dependency-path: ./package-lock.json
 
       - name: Install NPM Dependencies
-        run: npm set cache .npm && npm ci
+        run: ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm set cache .npm && npm ci
 
       - name: Build Web App
         run: npm run action client/web/build
